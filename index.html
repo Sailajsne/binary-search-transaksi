@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>FinSearch – Analisis Binary Search</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside>
+      <div class="logo">
+        <svg width="60" height="52" viewBox="0 0 60 52" fill="#2f7bff">
+          <path d="M30 0 60 14v6H0v-6zM6 24h10v20H6zm19 0h10v20H25zm19 0h10v20H44zM0 46h60v6H0z" />
+        </svg>
+        FinSearch
+      </div>
+      <nav>
+        <a class="on" href="#">Dashboard</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#cari">Pencarian Transaksi</a>
+        <a href="#uji">Uji Performa</a>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="top">
+        <div class="bc">
+          <a>Dashboard</a>
+          / Analisis Binary Search
+        </div>
+      </div>
+
+      <div class="head">
+        <div>
+          <h1>Analisis Binary Search</h1>
+          <p class="sub">
+            Pencarian transaksi nasabah berdasarkan nominal transaksi yang telah diurutkan.
+          </p>
+        </div>
+        <div class="pill">⚡ Kompleksitas teoritis O(log n)</div>
+      </div>
+
+      <div class="stats">
+        <div class="card stat">
+          <div class="ic" style="background: #0b57d0">
+            <svg
+              width="30"
+              height="30"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect x="2" y="5" width="20" height="14" rx="3" />
+              <path d="M2 10h20M6 15h4" />
+            </svg>
+          </div>
+          <div>
+            <small>Total Transaksi</small>
+            <b id="statN">–</b>
+          </div>
+        </div>
+        <div class="card stat s">
+          <div class="ic" style="background: #6d3fc6">
+            <svg width="30" height="30" fill="#fff" viewBox="0 0 24 24">
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path
+                d="M4 8v4c0 1.7 3.6 3 8 3s8-1.3 8-3V8c0 1.7-3.6 3-8 3S4 9.7 4 8zm0 6v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4c0 1.7-3.6 3-8 3s-8-1.3-8-3z"
+              />
+            </svg>
+          </div>
+          <div>
+            <small>Dataset</small>
+            <b id="statName">–</b>
+          </div>
+        </div>
+        <div class="card stat s">
+          <div class="ic" style="background: #d9f5e5">
+            <svg width="34" height="34" fill="none" stroke-width="3" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" fill="#12a150" />
+              <path stroke="#fff" d="m7 12 4 4 6-7" />
+            </svg>
+          </div>
+          <div>
+            <small>Status Data</small>
+            <b>Terurut berdasarkan nominal</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="dataset" style="margin-bottom: 18px">
+        <h2>Dataset Transaksi</h2>
+        <div class="upload">
+          <div class="file">
+            <label>File CSV:</label>
+            <input type="file" id="file" accept=".csv,.txt" />
+          </div>
+          <div>
+            <label>Nama kolom nominal:</label>
+            <input id="col" class="col" value="Amount" />
+          </div>
+          <button class="go" id="load">Muat Data</button>
+          <button class="go ghost" id="demo">Pakai data contoh</button>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+
+      <div class="row" id="cari">
+        <div class="card">
+          <h2>Simulasi Pencarian Transaksi</h2>
+          <div class="form">
+            <div>
+              <label>Pilih Metode Algoritma:</label>
+              <div class="seg" id="seg">
+                <button class="on" data-m="it">Iteratif</button>
+                <button data-m="re">Rekursif</button>
+              </div>
+            </div>
+            <div style="flex: 1; min-width: 150px">
+              <label>Nominal Transaksi:</label>
+              <input id="target" style="width: 100%" inputmode="decimal" />
+            </div>
+            <div>
+              <label>Ukuran Dataset:</label>
+              <select id="size"></select>
+            </div>
+            <button class="go" id="go">Cari Transaksi</button>
+          </div>
+          <div class="info">
+            <span>Data transaksi sudah diurutkan berdasarkan nominal transaksi.</span>
+            <button class="link" id="sample">Ambil contoh nominal dari dataset</button>
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <div class="card res">
+          <h2>Hasil Pencarian</h2>
+          <div class="badge" id="badge"></div>
+          <div class="kv">
+            <span>Nominal</span>
+            <b id="rN">–</b>
+          </div>
+          <div class="kv">
+            <span>Indeks</span>
+            <b id="rI">–</b>
+          </div>
+          <div class="kv">
+            <span id="rLabel">Jumlah Iterasi</span>
+            <b id="rC">–</b>
+          </div>
+          <div class="kv">
+            <span>Waktu Eksekusi</span>
+            <b id="rT">–</b>
+          </div>
+          <div class="note">
+            Waktu = rata-rata dari 2.000 kali pencarian yang sama agar terukur.
+          </div>
+        </div>
+      </div>
+
+      <div class="row2" id="uji">
+        <div class="card">
+          <h2>Perbandingan Running Time</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Input Size</th>
+                <th>Iteratif (ms)</th>
+                <th>Rekursif (ms)</th>
+              </tr>
+            </thead>
+            <tbody id="tb"></tbody>
+          </table>
+          <div class="form" style="margin-top: 14px">
+            <button class="go" id="bench">Jalankan Uji Performa</button>
+          </div>
+          <div class="note">
+            Rata-rata waktu per pencarian (ms) untuk 20.000 target acak dari dataset.
+          </div>
+        </div>
+        <div class="card">
+          <h2>
+            Grafik Performa Algoritma
+            <span class="legend">
+              <span>
+                <i style="background: #0b57d0"></i>
+                Iteratif
+              </span>
+              <span>
+                <i style="background: #14b8a6"></i>
+                Rekursif
+              </span>
+            </span>
+          </h2>
+          <div class="chartwrap">
+            <svg
+              id="chart"
+              viewBox="0 0 640 300"
+              style="width: 100%; min-width: 480px; display: block"
+            ></svg>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
