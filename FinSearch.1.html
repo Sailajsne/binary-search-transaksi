@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>FinSearch – Analisis Binary Search</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" href="style.1.css"
+    />
+    <style>
+:root {
+  --navy: #0b1f4d;
+  --navy2: #13306f;
+  --blue: #0b57d0;
+  --teal: #14b8a6;
+  --bg: #f3f6fb;
+  --card: #fff;
+  --text: #0f1f3d;
+  --muted: #5b6b88;
+  --line: #e3e9f3;
+  --chip: #fff;
+  --ok: #e3f7e9;
+  --okt: #12794a;
+  --info: #eaf1fc;
+  --rad: 14px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1226;
+    --card: #111c38;
+    --text: #e8eefc;
+    --muted: #9fb0d3;
+    --line: #223259;
+    --chip: #16244a;
+    --ok: #0f3a2b;
+    --okt: #5be0a1;
+    --info: #142750;
+  }
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter,
+    system-ui,
+    Segoe UI,
+    Arial,
+    sans-serif;
+  display: flex;
+  min-height: 100vh;
+}
+aside {
+  width: 220px;
+  background: linear-gradient(180deg, #0b1f4d, #0a2a66);
+  color: #cfdcf7;
+  padding: 24px 12px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.logo {
+  text-align: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 26px;
+  margin-bottom: 28px;
+}
+.logo svg {
+  display: block;
+  margin: 0 auto 4px;
+}
+nav a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: #cfdcf7;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+nav a.on {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+nav svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 28px 28px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  font-size: 17px;
+}
+.top .bc {
+  flex: 1;
+}
+.top .bc a {
+  color: var(--blue);
+  font-weight: 600;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 18px 0 18px;
+  flex-wrap: wrap;
+}
+h1 {
+  font-size: 40px;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.sub {
+  color: var(--muted);
+  margin: 4px 0 0;
+  font-size: 17px;
+}
+.pill {
+  background: var(--info);
+  color: var(--blue);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--rad);
+  box-shadow: 0 1px 3px rgba(15, 31, 61, 0.08);
+  padding: 18px 20px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.3fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.stat {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.ic {
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+.stat small {
+  color: var(--muted);
+  font-size: 15px;
+  display: block;
+}
+.stat b {
+  font-size: 24px;
+}
+.stat.s b {
+  font-size: 20px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: 18px;
+}
+h2 {
+  font-size: 21px;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+h2 svg {
+  width: 26px;
+  height: 26px;
+  color: var(--blue);
+}
+.form {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+.seg {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.seg button {
+  border: 0;
+  padding: 12px 26px;
+  background: var(--chip);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.seg button.on {
+  background: var(--blue);
+  color: #fff;
+}
+input,
+select {
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  min-width: 0;
+}
+.go {
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 22px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.go:hover {
+  filter: brightness(1.1);
+}
+.info {
+  background: var(--info);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 16px 0 14px;
+  font-size: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 30px;
+}
+.chip {
+  border: 1px solid var(--line);
+  background: var(--chip);
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-width: 78px;
+  text-align: center;
+  font-size: 15px;
+  position: relative;
+}
+.chip.hit {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  font-weight: 600;
+}
+.chip.hit::after {
+  content: "↑ Target ditemukan";
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--info);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.chip small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.65;
+}
+.res .badge {
+  background: var(--ok);
+  color: var(--okt);
+  border-radius: 10px;
+  padding: 14px;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.res .badge.no {
+  background: #fde8e8;
+  color: #b42318;
+}
+.kv {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  font-size: 17px;
+}
+.kv b {
+  font-size: 18px;
+}
+.link {
+  background: none;
+  border: 0;
+  color: var(--blue);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  margin-left: auto;
+  text-decoration: underline;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+th {
+  background: var(--navy);
+  color: #fff;
+  padding: 11px;
+}
+td {
+  padding: 11px;
+  text-align: center;
+  border: 1px solid var(--line);
+}
+.chartwrap {
+  overflow-x: auto;
+}
+.legend {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 400;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.legend i.dash {
+  height: 0;
+  background: none;
+  border-top: 3px dashed var(--c);
+  border-radius: 0;
+}
+.legend i {
+  display: inline-block;
+  width: 22px;
+  height: 3px;
+  vertical-align: middle;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+.foot {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.foot a {
+  color: var(--blue);
+}
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+@media (max-width: 1100px) {
+  .row,
+  .row2,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  aside {
+    display: none;
+  }
+  main {
+    padding: 14px;
+  }
+  h1 {
+    font-size: 30px;
+  }
+}
+
+/* Unggah dataset */
+.upload {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.file {
+  flex: 1;
+  min-width: 220px;
+}
+.file input {
+  width: 100%;
+  padding: 9px 12px;
+}
+.col {
+  width: 150px;
+}
+.ghost {
+  background: var(--info);
+  color: var(--blue);
+}
+.status {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.status.err {
+  color: #b42318;
+}
+</style>
+  </head>
+  <body>
+    <aside>
+      <div class="logo">
+        <svg width="60" height="52" viewBox="0 0 60 52" fill="#2f7bff">
+          <path d="M30 0 60 14v6H0v-6zM6 24h10v20H6zm19 0h10v20H25zm19 0h10v20H44zM0 46h60v6H0z" />
+        </svg>
+        FinSearch
+      </div>
+      <nav>
+        <a class="on" href="#">Dashboard</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#cari">Pencarian Transaksi</a>
+        <a href="#uji">Uji Performa</a>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="top">
+        <div class="bc">
+          <a>Dashboard</a>
+          / Analisis Binary Search
+        </div>
+      </div>
+
+      <div class="head">
+        <div>
+          <h1>Analisis Binary Search</h1>
+          <p class="sub">
+            Pencarian transaksi nasabah berdasarkan nominal transaksi yang telah diurutkan.
+          </p>
+        </div>
+        <div class="pill">⚡ Kompleksitas teoritis O(log n)</div>
+      </div>
+
+      <div class="stats">
+        <div class="card stat">
+          <div class="ic" style="background: #0b57d0">
+            <svg
+              width="30"
+              height="30"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect x="2" y="5" width="20" height="14" rx="3" />
+              <path d="M2 10h20M6 15h4" />
+            </svg>
+          </div>
+          <div>
+            <small>Total Transaksi</small>
+            <b id="statN">–</b>
+          </div>
+        </div>
+        <div class="card stat s">
+          <div class="ic" style="background: #6d3fc6">
+            <svg width="30" height="30" fill="#fff" viewBox="0 0 24 24">
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path
+                d="M4 8v4c0 1.7 3.6 3 8 3s8-1.3 8-3V8c0 1.7-3.6 3-8 3S4 9.7 4 8zm0 6v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4c0 1.7-3.6 3-8 3s-8-1.3-8-3z"
+              />
+            </svg>
+          </div>
+          <div>
+            <small>Dataset</small>
+            <b id="statName">–</b>
+          </div>
+        </div>
+        <div class="card stat s">
+          <div class="ic" style="background: #d9f5e5">
+            <svg width="34" height="34" fill="none" stroke-width="3" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" fill="#12a150" />
+              <path stroke="#fff" d="m7 12 4 4 6-7" />
+            </svg>
+          </div>
+          <div>
+            <small>Status Data</small>
+            <b>Terurut berdasarkan nominal</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="dataset" style="margin-bottom: 18px">
+        <h2>Dataset Transaksi</h2>
+        <div class="upload">
+          <div class="file">
+            <label>File CSV:</label>
+            <input type="file" id="file" accept=".csv,.txt" />
+          </div>
+          <div>
+            <label>Nama kolom nominal:</label>
+            <input id="col" class="col" value="Amount" />
+          </div>
+          <button class="go" id="load">Muat Data</button>
+          <button class="go ghost" id="demo">Pakai data contoh</button>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+
+      <div class="row" id="cari">
+        <div class="card">
+          <h2>Simulasi Pencarian Transaksi</h2>
+          <div class="form">
+            <div>
+              <label>Pilih Metode Algoritma:</label>
+              <div class="seg" id="seg">
+                <button class="on" data-m="it">Iteratif</button>
+                <button data-m="re">Rekursif</button>
+              </div>
+            </div>
+            <div style="flex: 1; min-width: 150px">
+              <label>Nominal Transaksi:</label>
+              <input id="target" style="width: 100%" inputmode="decimal" />
+            </div>
+            <div>
+              <label>Ukuran Dataset:</label>
+              <select id="size"></select>
+            </div>
+            <button class="go" id="go">Cari Transaksi</button>
+          </div>
+          <div class="info">
+            <span>Data transaksi sudah diurutkan berdasarkan nominal transaksi.</span>
+            <button class="link" id="sample">Ambil contoh nominal dari dataset</button>
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <div class="card res">
+          <h2>Hasil Pencarian</h2>
+          <div class="badge" id="badge"></div>
+          <div class="kv">
+            <span>Nominal</span>
+            <b id="rN">–</b>
+          </div>
+          <div class="kv">
+            <span>Indeks</span>
+            <b id="rI">–</b>
+          </div>
+          <div class="kv">
+            <span id="rLabel">Jumlah Iterasi</span>
+            <b id="rC">–</b>
+          </div>
+          <div class="kv">
+            <span>Waktu Eksekusi</span>
+            <b id="rT">–</b>
+          </div>
+          <div class="note">
+            Waktu = rata-rata dari 2.000 kali pencarian yang sama agar terukur.
+          </div>
+        </div>
+      </div>
+
+      <div class="row2" id="uji">
+        <div class="card">
+          <h2>Perbandingan Running Time</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Input Size</th>
+                <th>Iteratif ada (ms)</th>
+                <th>Rekursif ada (ms)</th>
+                <th>Iteratif tidak ada (ms)</th>
+                <th>Rekursif tidak ada (ms)</th>
+              </tr>
+            </thead>
+            <tbody id="tb"></tbody>
+          </table>
+          <div class="form" style="margin-top: 14px">
+            <button class="go" id="bench">Jalankan Uji Performa</button>
+          </div>
+          <div class="note">
+            Median dari 7 pengulangan; tiap pengulangan = rata-rata pencarian selama minimal 50 ms (1.000 target acak). "Ada" = target ada di data, "tidak ada" = target tidak ada (kasus terburuk).
+          </div>
+        </div>
+        <div class="card">
+          <h2>
+            Grafik Performa Algoritma
+            <span class="legend">
+              <span>
+                <i style="background: #0b57d0"></i>
+                Iteratif (ada)
+              </span>
+              <span>
+                <i style="background: #14b8a6"></i>
+                Rekursif (ada)
+              </span>
+              <span>
+                <i class="dash" style="--c: #0b57d0"></i>
+                Iteratif (tidak ada)
+              </span>
+              <span>
+                <i class="dash" style="--c: #14b8a6"></i>
+                Rekursif (tidak ada)
+              </span>
+            </span>
+          </h2>
+          <div class="chartwrap">
+            <svg
+              id="chart"
+              viewBox="0 0 640 300"
+              style="width: 100%; min-width: 480px; display: block"
+            ></svg>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+/* ===== Utilitas ===== */
+const $ = (id) => document.getElementById(id);
+const fmt = (x, d = 2) =>
+  x.toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+const int = (x) => x.toLocaleString("id-ID");
+
+/* ===== State dataset ===== */
+let FULL = new Float64Array(0);
+let datasetName = "";
+let isDemo = false;
+let SIZES = [];
+let cache = {};
+let results = {};
+let method = "it";
+
+/* Data contoh sintetis (hanya untuk demo; laporan wajib memakai CSV asli) */
+function makeDemo(n) {
+  let s = 20260101;
+  const rnd = () => {
+    s |= 0;
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const a = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    const g = Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(6.2832 * rnd());
+    a[i] = Math.min(25691.16, Math.round(Math.exp(3.3 + 1.6 * g) * 100) / 100);
+  }
+  return a;
+}
+
+function setData(arr, name, demo) {
+  arr.sort();
+  FULL = arr;
+  datasetName = name;
+  isDemo = !!demo;
+  cache = {};
+  results = {};
+  const n = arr.length;
+  SIZES = [1000, 5000, 10000, 50000, 100000].filter((x) => x < n);
+  SIZES.push(n);
+  $("size").innerHTML = SIZES.map(
+    (x, i) =>
+      `<option value="${x}"${i === Math.min(2, SIZES.length - 1) ? " selected" : ""}>${int(x)} data</option>`,
+  ).join("");
+  $("statN").textContent = int(n);
+  $("statName").textContent = name;
+  render();
+  sample();
+}
+
+function data(n) {
+  if (cache[n]) return cache[n];
+  const a = new Float64Array(n);
+  for (let i = 0; i < n; i++) a[i] = FULL[Math.floor((i * FULL.length) / n)];
+  return (cache[n] = a);
+}
+
+/* ===== Parsing CSV ===== */
+async function parseCSV(file, colName) {
+  const reader = file.stream().getReader();
+  const dec = new TextDecoder();
+  let buf = new Float64Array(1 << 16);
+  let count = 0;
+  let skipped = 0;
+  let col = -1;
+  let delim = ",";
+  let header = true;
+  let rest = "";
+  const split = (line) => line.replace(/"/g, "").split(delim);
+
+  function handle(line) {
+    if (!line.trim()) return;
+    if (header) {
+      header = false;
+      delim = line.split(";").length > line.split(",").length ? ";" : ",";
+      const names = split(line).map((h) => h.trim().toLowerCase());
+      col = names.indexOf(colName.trim().toLowerCase());
+      if (col < 0) throw new Error(`Kolom "${colName}" tidak ditemukan di header CSV.`);
+      return;
+    }
+    const v = parseFloat(split(line)[col]);
+    if (!isFinite(v)) {
+      skipped++;
+      return;
+    }
+    if (count === buf.length) {
+      const nb = new Float64Array(buf.length * 2);
+      nb.set(buf);
+      buf = nb;
+    }
+    buf[count++] = v;
+  }
+
+  for (;;) {
+    const { done, value } = await reader.read();
+    rest += dec.decode(value || new Uint8Array(), { stream: !done });
+    const lines = rest.split(/\r?\n/);
+    rest = done ? "" : lines.pop();
+    lines.forEach(handle);
+    if (done) break;
+  }
+  if (rest) handle(rest);
+  if (count === 0) throw new Error("Tidak ada data numerik yang terbaca.");
+  return { arr: buf.slice(0, count), skipped };
+}
+
+function status(msg, err) {
+  $("status").textContent = msg;
+  $("status").className = "status" + (err ? " err" : "");
+}
+
+$("load").onclick = async () => {
+  const f = $("file").files[0];
+  if (!f) return status("Pilih file CSV terlebih dahulu.", true);
+  status("Membaca file…");
+  try {
+    const { arr, skipped } = await parseCSV(f, $("col").value);
+    setData(arr, f.name, false);
+    status(
+      `Berhasil memuat ${int(arr.length)} transaksi dari kolom "${$("col").value}"` +
+        (skipped ? ` (${int(skipped)} baris tidak valid dilewati)` : "") +
+        ".",
+    );
+  } catch (e) {
+    status(e.message, true);
+  }
+};
+
+function useDemo() {
+  setData(makeDemo(284807), "Data contoh (sintetis)", true);
+  status("Memakai data SINTETIS. Untuk hasil laporan, unggah creditcard.csv asli.", true);
+}
+$("demo").onclick = useDemo;
+
+/* ===== Binary search (versi simulasi, dengan penghitung langkah) ===== */
+let cnt = 0;
+
+function bsIter(a, t) {
+  let lo = 0;
+  let hi = a.length - 1;
+  while (lo <= hi) {
+    cnt++;
+    const m = (lo + hi) >> 1;
+    if (a[m] === t) return m;
+    if (a[m] < t) lo = m + 1;
+    else hi = m - 1;
+  }
+  return -1;
+}
+
+function bsRec(a, t, lo, hi) {
+  if (lo > hi) return -1;
+  cnt++;
+  const m = (lo + hi) >> 1;
+  if (a[m] === t) return m;
+  return a[m] < t ? bsRec(a, t, m + 1, hi) : bsRec(a, t, lo, m - 1);
+}
+
+function run(m, a, t) {
+  cnt = 0;
+  return m === "it" ? bsIter(a, t) : bsRec(a, t, 0, a.length - 1);
+}
+
+/* ===== Binary search versi BERSIH (persis seperti di laporan) untuk benchmark ===== */
+function itB(a, t) {
+  let lo = 0,
+    hi = a.length - 1;
+  while (lo <= hi) {
+    const m = (lo + hi) >> 1;
+    if (a[m] === t) return m;
+    if (a[m] < t) lo = m + 1;
+    else hi = m - 1;
+  }
+  return -1;
+}
+function reB(a, t, lo, hi) {
+  if (lo > hi) return -1;
+  const m = (lo + hi) >> 1;
+  if (a[m] === t) return m;
+  return a[m] < t ? reB(a, t, m + 1, hi) : reB(a, t, lo, m - 1);
+}
+
+function lowerBound(a, t) {
+  let lo = 0;
+  let hi = a.length;
+  while (lo < hi) {
+    const m = (lo + hi) >> 1;
+    if (a[m] < t) lo = m + 1;
+    else hi = m;
+  }
+  return lo;
+}
+
+/* ===== Simulasi pencarian ===== */
+$("seg").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  method = b.dataset.m;
+  [...$("seg").children].forEach((x) => x.classList.toggle("on", x === b));
+  $("rLabel").textContent = method === "it" ? "Jumlah Iterasi" : "Kedalaman Rekursi";
+};
+
+function search() {
+  const a = data(+$("size").value);
+  const t = parseFloat(($("target").value || "").replace(",", "."));
+  if (isNaN(t)) {
+    $("badge").className = "badge no";
+    $("badge").textContent = "Masukkan nominal valid";
+    return;
+  }
+  const idx = run(method, a, t);
+  const c = cnt;
+  const R = 2000;
+  const t0 = performance.now();
+  for (let i = 0; i < R; i++) run(method, a, t);
+  const ms = (performance.now() - t0) / R;
+  const ok = idx >= 0;
+
+  $("badge").className = "badge" + (ok ? "" : " no");
+  $("badge").textContent = ok ? "✔ Transaksi ditemukan" : "✖ Transaksi tidak ditemukan";
+  $("rN").textContent = ok ? fmt(t) : "–";
+  $("rI").textContent = ok ? int(idx) : "–";
+  $("rC").textContent = c;
+  $("rT").textContent = fmt(ms, 6) + " ms";
+
+  const center = ok ? idx : Math.min(lowerBound(a, t), a.length - 1);
+  const st = Math.max(0, Math.min(center - 6, a.length - 10));
+  $("chips").innerHTML = "";
+  for (let i = st; i < Math.min(st + 10, a.length); i++) {
+    const d = document.createElement("div");
+    d.className = "chip" + (ok && i === idx ? " hit" : "");
+    d.innerHTML = fmt(a[i]) + "<small>idx " + int(i) + "</small>";
+    $("chips").appendChild(d);
+  }
+}
+
+function sample() {
+  const a = data(+$("size").value);
+  $("target").value = a[Math.floor(a.length * (0.3 + 0.2 * Math.random()))];
+  search();
+}
+
+$("go").onclick = search;
+$("target").onkeydown = (e) => e.key === "Enter" && search();
+$("size").onchange = sample;
+$("sample").onclick = sample;
+
+/* ===== Uji performa: 7 pengulangan, median, urutan selang-seling =====
+   Tiap pengukuran berjalan sampai minimal MIN_MS milidetik, sehingga presisinya
+   tidak bergantung pada resolusi timer browser (yang dibulatkan ~0,1 ms). */
+const REPEAT = 7;
+const MIN_MS = 50;
+const BATCH = 1000;
+const WARM = 20000;
+let sink = 0; // mencegah optimasi membuang pemanggilan
+const median = (arr) => {
+  const s = [...arr].sort((x, y) => x - y);
+  return s[s.length >> 1];
+};
+
+function timeIt(a, T) {
+  let x = 0;
+  let calls = 0;
+  const t0 = performance.now();
+  let el;
+  do {
+    for (let i = 0; i < BATCH; i++) x += itB(a, T[i]);
+    calls += BATCH;
+    el = performance.now() - t0;
+  } while (el < MIN_MS);
+  sink += x;
+  return el / calls;
+}
+function timeRe(a, T) {
+  const hi = a.length - 1;
+  let x = 0;
+  let calls = 0;
+  const t0 = performance.now();
+  let el;
+  do {
+    for (let i = 0; i < BATCH; i++) x += reB(a, T[i], 0, hi);
+    calls += BATCH;
+    el = performance.now() - t0;
+  } while (el < MIN_MS);
+  sink += x;
+  return el / calls;
+}
+
+/* skenario "hit": target ada; "miss": target tidak ada (kasus terburuk) */
+function measure(a, T) {
+  const hi = a.length - 1;
+  for (let i = 0; i < WARM; i++) {
+    itB(a, T[i % 1000]);
+    reB(a, T[i % 1000], 0, hi);
+  }
+  const it = [],
+    re = [];
+  for (let k = 0; k < REPEAT; k++) {
+    if (k % 2 === 0) {
+      it.push(timeIt(a, T));
+      re.push(timeRe(a, T));
+    } else {
+      re.push(timeRe(a, T));
+      it.push(timeIt(a, T));
+    }
+  }
+  return { it: median(it), re: median(re) };
+}
+
+async function bench() {
+  $("bench").disabled = true;
+  $("bench").textContent = "Menguji… jangan sentuh laptop";
+  results = {};
+  for (const n of SIZES) {
+    const a = data(n);
+    const hit = new Float64Array(1000);
+    const miss = new Float64Array(1000);
+    for (let i = 0; i < 1000; i++) {
+      const v = a[Math.floor(Math.random() * n)];
+      hit[i] = v;
+      miss[i] = v + 0.000001; // nominal yang tidak ada di data
+    }
+    const h = measure(a, hit);
+    const m = measure(a, miss);
+    results[n] = { it: h.it, re: h.re, itM: m.it, reM: m.re };
+    render();
+    await new Promise((r) => setTimeout(r, 0));
+  }
+  $("bench").disabled = false;
+  $("bench").textContent = "Jalankan Uji Performa";
+}
+
+function render() {
+  $("tb").innerHTML = SIZES.map((n) => {
+    const r = results[n];
+    const c = (v) => `<td>${r ? fmt(v, 6) : "–"}</td>`;
+    return `<tr><td>${int(n)}</td>${c(r && r.it)}${c(r && r.re)}${c(r && r.itM)}${c(r && r.reM)}</tr>`;
+  }).join("");
+
+  const W = 640,
+    H = 300,
+    L = 70,
+    B = 50,
+    Tp = 14,
+    Rr = 24;
+  const pts = SIZES.filter((n) => results[n]);
+  const maxV = pts.length
+    ? Math.max(...pts.map((n) => Math.max(results[n].it, results[n].re, results[n].itM, results[n].reM))) * 1.15
+    : 1;
+  // sumbu-x skala logaritmik agar jarak sesuai nilai n
+  const lmin = Math.log10(SIZES[0]);
+  const lmax = Math.log10(SIZES[SIZES.length - 1]);
+  const x = (n) => L + ((Math.log10(n) - lmin) / Math.max(lmax - lmin, 1e-9)) * (W - L - Rr);
+  const y = (v) => H - B - (v / maxV) * (H - B - Tp);
+
+  let svg = '<g font-size="12" fill="currentColor">';
+  for (let k = 0; k <= 4; k++) {
+    const v = (maxV * k) / 4;
+    svg += `<line x1="${L}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#8a9bbd" stroke-opacity=".25"/>`;
+    svg += `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v, 6)}</text>`;
+  }
+  SIZES.forEach((n) => {
+    svg += `<text x="${x(n)}" y="${H - B + 18}" text-anchor="middle">${int(n)}</text>`;
+  });
+  svg += `<text x="${(W + L) / 2}" y="${H - 8}" text-anchor="middle" font-weight="600">Ukuran input (n), skala logaritmik</text>`;
+  svg += `<text transform="translate(14 ${(H - B) / 2}) rotate(-90)" text-anchor="middle" font-weight="600">Running time (ms)</text></g>`;
+
+  [
+    ["it", "#0b57d0", ""],
+    ["re", "#14b8a6", ""],
+    ["itM", "#0b57d0", "6 4"],
+    ["reM", "#14b8a6", "6 4"],
+  ].forEach(([k, c, dash]) => {
+    const p = pts.map((n) => [x(n), y(results[n][k])]);
+    if (!p.length) return;
+    svg += `<polyline fill="none" stroke="${c}" stroke-width="3" ${dash ? `stroke-dasharray="${dash}"` : ""} points="${p.map((q) => q.join(",")).join(" ")}"/>`;
+    svg += p.map((q) => `<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${c}"/>`).join("");
+  });
+  if (!pts.length) {
+    svg += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="currentColor" opacity=".6">Klik "Jalankan Uji Performa"</text>`;
+  }
+  $("chart").innerHTML = svg;
+}
+
+$("bench").onclick = bench;
+
+/* ===== Mulai ===== */
+useDemo();
+
+/* ===== Menu samping: sorotan biru ikut berpindah ===== */
+(function () {
+  const links = [...document.querySelectorAll("aside nav a")];
+  const targets = links.map((a) => {
+    const h = a.getAttribute("href");
+    return h && h.length > 1 ? document.querySelector(h) : null; // null = Dashboard (atas halaman)
+  });
+  let lock = 0;
+
+  function setActive(i) {
+    links.forEach((a, k) => a.classList.toggle("on", k === i));
+  }
+
+  links.forEach((a, i) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      setActive(i);
+      lock = Date.now() + 900; // abaikan pembaruan dari scroll saat animasi gulir
+      if (targets[i]) targets[i].scrollIntoView({ behavior: "smooth", block: "start" });
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  function onScroll() {
+    if (Date.now() < lock) return;
+    let cur = 0;
+    targets.forEach((t, i) => {
+      if (t && t.getBoundingClientRect().top <= 140) cur = i;
+    });
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom && window.scrollY > 0) cur = links.length - 1;
+    setActive(cur);
+  }
+  document.title = document.title.replace(/ \(v3\)$/, "") + " (v3)"; // penanda skrip terbaru terpakai
+  setActive(0);
+  const aside = document.querySelector("aside");
+  if (aside) {
+    const tag = document.createElement("div");
+    tag.textContent = "Versi 3 · menu aktif berpindah";
+    tag.style.cssText =
+      "position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:12px;opacity:.75;color:#cfdcf7";
+    aside.appendChild(tag);
+  }
+  window.addEventListener("hashchange", () => {
+    const k = links.findIndex((a) => a.getAttribute("href") === location.hash);
+    if (k >= 0) setActive(k);
+  });
+  document.addEventListener("scroll", onScroll, true);
+  window.addEventListener("resize", onScroll);
+})();
+
+</script>
+
+<script src="script.js.1.js"></script>
+
+  </body>
+</html>
